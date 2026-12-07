@@ -28,6 +28,11 @@ install_data(
   install_dir: get_option('datadir') / 'icons' / 'hicolor' / '512x512' / 'apps'
 )
 
+install_data(
+  meson.project_source_root() / 'data' / 'icons' / 'hicolor' / 'scalable' / 'apps' / 'io.github.antux912012.Valinor.svg',
+  install_dir: get_option('datadir') / 'icons' / 'hicolor' / 'scalable' / 'apps'
+)
+
 valinor_deps = [
   glib_dep,
   gobject_dep,
