@@ -54,6 +54,8 @@ executable(
     'main.vala',
     'provider.vala',
     'hud-bar.vala',
+    'chat-view.vala',
+    'model-manager-dialog.vala',
     'window.vala',
   ) + [valinor_resources],
   dependencies: valinor_deps,

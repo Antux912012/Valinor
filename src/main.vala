@@ -12,8 +12,10 @@ namespace Valinor {
         protected override void startup () {
             base.startup ();
 
-            Adw.StyleManager.get_default ().color_scheme = Adw.ColorScheme.FORCE_DARK;
+            Adw.StyleManager.get_default ().color_scheme = Adw.ColorScheme.DEFAULT;
 
+            set_accels_for_action ("win.new-chat", { "<Control>n" });
+            set_accels_for_action ("win.toggle-sidebar", { "F9" });
             set_accels_for_action ("win.open-model", { "<Control>o" });
             set_accels_for_action ("win.preferences", { "<Control>comma" });
             set_accels_for_action ("win.shortcuts", { "<Control>question" });
@@ -26,6 +28,7 @@ namespace Valinor {
         }
 
         protected override void activate () {
+            setup_icon_theme ();
             load_nord_css ();
 
             var win = active_window as Valinor.Window;
@@ -34,6 +37,28 @@ namespace Valinor {
             }
             /* Strict Lazy Initialization: present immediately before HAL/model scan */
             win.present ();
+        }
+
+        private void setup_icon_theme () {
+            var display = Gdk.Display.get_default ();
+            if (display == null) {
+                return;
+            }
+            var theme = Gtk.IconTheme.get_for_display (display);
+            if (theme.has_icon ("io.github.antux912012.Valinor")) {
+                return;
+            }
+            string dev_icons = GLib.Path.build_filename ("data", "icons");
+            if (GLib.FileUtils.test (dev_icons, GLib.FileTest.IS_DIR)) {
+                theme.add_search_path (dev_icons);
+            }
+            string? snap = GLib.Environment.get_variable ("SNAP");
+            if (snap != null && snap.length > 0) {
+                string snap_icons = GLib.Path.build_filename (snap, "usr", "share", "icons");
+                if (GLib.FileUtils.test (snap_icons, GLib.FileTest.IS_DIR)) {
+                    theme.add_search_path (snap_icons);
+                }
+            }
         }
 
         private void load_nord_css () {

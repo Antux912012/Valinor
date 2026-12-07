@@ -1,4 +1,5 @@
 :root {
+  /* Nord Palette Tokens */
   --nord0: #2E3440;
   --nord1: #3B4252;
   --nord2: #434C5E;
@@ -16,19 +17,11 @@
   --nord14: #A3BE8C;
   --nord15: #B48EAD;
 
-  --accent-color: #88C0D0;
-  --accent-bg-color: #81A1C1;
-  --accent-fg-color: #2E3440;
-  --window-bg-color: #2E3440;
-  --window-fg-color: #ECEFF4;
-  --view-bg-color: #2E3440;
-  --view-fg-color: #ECEFF4;
-  --headerbar-bg-color: #3B4252;
-  --headerbar-fg-color: #ECEFF4;
-  --sidebar-bg-color: #3B4252;
-  --sidebar-fg-color: #ECEFF4;
-  --card-bg-color: #3B4252;
-  --card-fg-color: #ECEFF4;
+  /* Light/Dark Adaptive Custom Properties (Libadwaita provides --window-bg-color, --view-bg-color, --card-bg-color) */
+  --accent-color: #5E81AC;
+  --accent-bg-color: #5E81AC;
+  --accent-fg-color: #ECEFF4;
+  --border-color: color-mix(in srgb, currentColor 12%, transparent);
 }
 
 .valinor-window {
@@ -42,102 +35,171 @@
 }
 
 .sidebar-section-title {
-  font-size: 0.85em;
+  font-size: 0.78em;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--nord8);
-  margin-top: 8px;
-  margin-bottom: 4px;
+  letter-spacing: 0.05em;
+  opacity: 0.65;
+  margin-top: 6px;
+  margin-bottom: 2px;
 }
 
+.sidebar-footer {
+  border-top: 1px solid var(--border-color);
+  padding: 12px;
+  background-color: var(--sidebar-bg-color);
+}
+
+/* HUD Telemetry Bar */
 .hud-bar {
-  background-color: var(--nord1);
-  border-bottom: 1px solid var(--nord2);
+  background-color: var(--headerbar-bg-color);
+  border-bottom: 1px solid var(--border-color);
   padding: 6px 12px;
 }
 
 .hud-pill {
-  background-color: var(--nord2);
-  color: var(--nord6);
+  background-color: color-mix(in srgb, currentColor 7%, transparent);
+  color: var(--window-fg-color);
   border-radius: 999px;
   padding: 3px 10px;
-  font-size: 0.82em;
+  font-size: 0.8em;
   font-weight: 600;
   font-family: monospace;
-  border: 1px solid var(--nord3);
+  border: 1px solid var(--border-color);
 }
 
 .hud-pill.pill-accent {
-  background-color: rgba(136, 192, 208, 0.16);
-  color: var(--nord8);
-  border-color: var(--nord8);
+  background-color: color-mix(in srgb, var(--nord8) 18%, transparent);
+  color: var(--nord10);
+  border-color: color-mix(in srgb, var(--nord8) 45%, transparent);
 }
 
 .hud-pill.pill-ok {
-  background-color: rgba(163, 190, 140, 0.16);
+  background-color: color-mix(in srgb, var(--nord14) 18%, transparent);
   color: var(--nord14);
-  border-color: var(--nord14);
+  border-color: color-mix(in srgb, var(--nord14) 45%, transparent);
 }
 
 .hud-pill.pill-warn {
-  background-color: rgba(235, 203, 139, 0.16);
-  color: var(--nord13);
-  border-color: var(--nord13);
+  background-color: color-mix(in srgb, var(--nord13) 20%, transparent);
+  color: var(--nord12);
+  border-color: color-mix(in srgb, var(--nord13) 50%, transparent);
 }
 
 .hud-pill.pill-err {
-  background-color: rgba(191, 97, 106, 0.22);
+  background-color: color-mix(in srgb, var(--nord11) 20%, transparent);
   color: var(--nord11);
-  border-color: var(--nord11);
+  border-color: color-mix(in srgb, var(--nord11) 50%, transparent);
 }
 
-.chat-bubble {
-  border-radius: 12px;
-  padding: 10px 14px;
-  margin: 4px 0;
-  border: 1px solid var(--nord2);
+/* Headerbar & Message Model Pills */
+.model-pill {
+  background-color: color-mix(in srgb, var(--accent-color) 14%, transparent);
+  color: var(--accent-color);
+  border: 1px solid color-mix(in srgb, var(--accent-color) 32%, transparent);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.8em;
+  font-weight: 600;
 }
 
-.chat-bubble-user {
-  background-color: var(--nord2);
-  color: var(--nord6);
-  border-color: var(--nord9);
+/* Chat Area & Alpaca Message Cards (Pantheon 12px rhythm) */
+.chat-scroll {
+  background-color: var(--view-bg-color);
 }
 
-.chat-bubble-assistant {
-  background-color: var(--nord1);
-  color: var(--nord6);
-  border-color: var(--nord3);
-}
-
-.chat-bubble-system {
-  background-color: rgba(129, 161, 193, 0.12);
-  color: var(--nord4);
-  border-color: var(--nord9);
-}
-
-.telemetry-mono {
-  font-family: monospace;
-  font-size: 0.94em;
-  background-color: var(--nord0);
-  color: var(--nord6);
+.chat-list {
+  background-color: transparent;
   padding: 12px;
 }
 
-.composer-box {
-  background-color: var(--nord1);
-  border-top: 1px solid var(--nord2);
-  padding: 10px 12px;
+.chat-list > row {
+  background-color: transparent;
+  padding: 0;
+  margin: 0;
 }
 
-.composer-entry {
-  background-color: var(--nord0);
-  color: var(--nord6);
-  border: 1px solid var(--nord3);
-  border-radius: 8px;
+.chat-list > row:hover,
+.chat-list > row:selected {
+  background-color: transparent;
+}
+
+.chat-msg-user {
+  background-color: color-mix(in srgb, var(--accent-color) 15%, var(--card-bg-color));
+  color: var(--card-fg-color);
+  border: 1px solid color-mix(in srgb, var(--accent-color) 30%, transparent);
+  border-radius: 16px 16px 4px 16px;
+  padding: 12px 14px;
+  margin: 6px 12px 6px 64px;
+}
+
+.chat-msg-assistant {
+  background-color: var(--card-bg-color);
+  color: var(--card-fg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 16px 16px 16px 4px;
+  padding: 12px 14px;
+  margin: 6px 48px 6px 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.msg-meta-footer {
+  font-size: 0.78em;
+  opacity: 0.68;
+  font-family: monospace;
+}
+
+.thinking-expander {
+  background-color: color-mix(in srgb, currentColor 4%, transparent);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
   padding: 6px 10px;
+  margin-top: 6px;
+  margin-bottom: 6px;
 }
 
-.composer-entry:focus-within {
-  border-color: var(--nord8);
+/* Empty State Starter Chips */
+.starter-chip {
+  background-color: var(--card-bg-color);
+  color: var(--card-fg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-weight: 500;
+  transition: all 150ms ease;
+}
+
+.starter-chip:hover {
+  border-color: var(--accent-color);
+  background-color: color-mix(in srgb, var(--accent-color) 12%, var(--card-bg-color));
+}
+
+/* Alpaca Bottom Composer Card */
+.composer-container {
+  background-color: var(--view-bg-color);
+  padding: 8px 12px 12px 12px;
+}
+
+.composer-card {
+  background-color: var(--card-bg-color);
+  color: var(--card-fg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 8px 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: border-color 150ms ease;
+}
+
+.composer-card:focus-within {
+  border-color: var(--accent-color);
+}
+
+.composer-textview {
+  background-color: transparent;
+  color: var(--card-fg-color);
+  padding: 4px 2px;
+}
+
+.composer-placeholder {
+  opacity: 0.55;
+  padding: 4px 2px;
 }
