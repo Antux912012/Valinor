@@ -1,0 +1,1 @@
+option('enable_vulkan', type: 'boolean', value: true, description: 'Enable lazy Vulkan Mesa ANV backend via Sulimo')

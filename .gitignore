@@ -1,0 +1,9 @@
+build*/
+subprojects/sulimo/
+*.deb
+*.snap
+*.flatpak
+.flatpak-builder/
+*.o
+*.a
+*.so
