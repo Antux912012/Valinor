@@ -39,6 +39,14 @@ namespace Valinor {
             win.present ();
         }
 
+        protected override void shutdown () {
+            var win = active_window as Valinor.Window;
+            if (win != null) {
+                win.shutdown_runtime ();
+            }
+            base.shutdown ();
+        }
+
         private void setup_icon_theme () {
             var display = Gdk.Display.get_default ();
             if (display == null) {

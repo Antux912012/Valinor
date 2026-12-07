@@ -93,10 +93,14 @@ namespace Valinor {
             setup_breakpoint ();
             create_new_session ();
             connect_signals ();
+            this.close_request.connect (() => {
+                shutdown_runtime ();
+                return false;
+            });
             schedule_lazy_probe ();
         }
 
-        ~Window () {
+        public void shutdown_runtime () {
             if (_flush_tick_id != 0) {
                 _chat_view.remove_tick_callback (_flush_tick_id);
                 _flush_tick_id = 0;
@@ -109,7 +113,11 @@ namespace Valinor {
                 _gen_cancellable.cancel ();
                 _gen_cancellable = null;
             }
-            _provider_mgr.unload_active ();
+            _provider_mgr.shutdown ();
+        }
+
+        ~Window () {
+            shutdown_runtime ();
         }
 
         private void setup_actions () {
@@ -728,6 +736,13 @@ namespace Valinor {
                 string hf_hub = GLib.Path.build_filename (effective_home, ".cache", "huggingface", "hub");
                 scan_dir_recursive (hf_hub, 0, 3, found, seen);
 
+                foreach (unowned string kp in load_known_model_paths ()) {
+                    if (GLib.FileUtils.test (kp, GLib.FileTest.IS_REGULAR) && !seen.contains (kp)) {
+                        seen.insert (kp, true);
+                        found.add (kp);
+                    }
+                }
+
                 var val = GLib.Value (typeof (ModelScanResult));
                 val.set_object (new ModelScanResult ((owned) found));
                 t.return_value (val);
@@ -773,6 +788,7 @@ namespace Valinor {
                     if (file != null) {
                         string? path = file.get_path ();
                         if (path != null) {
+                            remember_model_path (path);
                             add_model_row (path);
                             load_selected_model (path);
                         }
@@ -785,13 +801,64 @@ namespace Valinor {
             });
         }
 
+        private static string known_models_index_path () {
+            return GLib.Path.build_filename (GLib.Environment.get_user_data_dir (), "valinor", "known_models.txt");
+        }
+
+        private static string[] load_known_model_paths () {
+            string p = known_models_index_path ();
+            if (!GLib.FileUtils.test (p, GLib.FileTest.IS_REGULAR)) {
+                return {};
+            }
+            try {
+                string contents;
+                GLib.FileUtils.get_contents (p, out contents);
+                var list = new GLib.GenericArray<string> ();
+                foreach (unowned string line in contents.split ("\n")) {
+                    string trimmed = line.strip ();
+                    if (trimmed.length > 0) {
+                        list.add (trimmed);
+                    }
+                }
+                return list.data;
+            } catch (GLib.Error e) {
+                return {};
+            }
+        }
+
+        private void remember_model_path (string model_path) {
+            var existing = load_known_model_paths ();
+            foreach (unowned string e in existing) {
+                if (e == model_path) {
+                    return;
+                }
+            }
+            string p = known_models_index_path ();
+            GLib.DirUtils.create_with_parents (GLib.Path.get_dirname (p), 0755);
+            var sb = new GLib.StringBuilder ();
+            foreach (unowned string e in existing) {
+                sb.append (e);
+                sb.append_c ('\n');
+            }
+            sb.append (model_path);
+            sb.append_c ('\n');
+            try {
+                GLib.FileUtils.set_contents (p, sb.str);
+            } catch (GLib.Error e) {
+            }
+        }
+
         private void show_model_manager () {
             var dlg = new ModelManagerDialog (_model_store, this);
             dlg.model_load_requested.connect ((path) => {
+                remember_model_path (path);
                 add_model_row (path);
                 load_selected_model (path);
             });
-            dlg.model_added.connect ((path) => add_model_row (path));
+            dlg.model_added.connect ((path) => {
+                remember_model_path (path);
+                add_model_row (path);
+            });
             dlg.rescan_requested.connect (() => scan_models_async ());
             dlg.toast_requested.connect ((msg) => show_toast (msg));
             dlg.present (this);
@@ -1196,7 +1263,7 @@ namespace Valinor {
             var about = new Adw.AboutDialog ();
             about.application_name = "Valinor";
             about.application_icon = "io.github.antux912012.Valinor";
-            about.version = "0.0.2";
+            about.version = "0.0.3";
             about.developer_name = "Arda-Tech";
             about.license_type = Gtk.License.GPL_3_0;
             about.comments = "Local AI powered by Sulimo";

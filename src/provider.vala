@@ -735,6 +735,14 @@ namespace Valinor {
             }
         }
 
+        public void shutdown () {
+            if (_idle_timeout_id != 0) {
+                GLib.Source.remove (_idle_timeout_id);
+                _idle_timeout_id = 0;
+            }
+            unload_active ();
+        }
+
         public void touch_activity () {
             _last_activity_us = GLib.get_monotonic_time ();
             reset_idle_timer ();
