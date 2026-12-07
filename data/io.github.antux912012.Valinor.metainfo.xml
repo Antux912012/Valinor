@@ -45,6 +45,11 @@
     <name>Antonio</name>
   </developer>
   <releases>
+    <release version="0.0.4" date="2026-12-07">
+      <description>
+        <p>Added session D-Bus slot for io.github.antux912012.Valinor in Snap packaging to resolve AppArmor D-Bus registration denials under strict confinement, and added RPM and AUR packaging.</p>
+      </description>
+    </release>
     <release version="0.0.3" date="2026-12-07">
       <description>
         <p>Removed broad host filesystem/dconf permissions in favor of strict XDG Portal sandboxing, added persistent portal model history, and enforced deterministic engine/worker teardown on window close.</p>

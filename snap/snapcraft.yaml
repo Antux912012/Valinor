@@ -13,12 +13,20 @@ website: https://github.com/Antux912012/Valinor
 platforms:
   amd64:
 
+slots:
+  dbus-valinor:
+    interface: dbus
+    bus: session
+    name: io.github.antux912012.Valinor
+
 apps:
   valinor:
     command: usr/bin/valinor
     common-id: io.github.antux912012.Valinor
     extensions:
       - gnome
+    slots:
+      - dbus-valinor
     plugs:
       - home
       - opengl

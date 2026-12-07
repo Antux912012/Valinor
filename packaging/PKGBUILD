@@ -1,0 +1,53 @@
+# Maintainer: Antonio De Gaetano <antux912012@users.noreply.github.com>
+pkgname=valinor
+pkgver=0.0.4
+pkgrel=1
+_sulimo_ver=0.4.0
+pkgdesc="Pure Vala/GTK4 multi-engine LLM app powered by Sulimo"
+arch=('x86_64')
+url="https://github.com/Antux912012/Valinor"
+license=('GPL-3.0-or-later')
+depends=(
+    'gtk4>=4.18'
+    'libadwaita>=1.8'
+    'glib2>=2.80'
+    'glibc'
+    'hicolor-icon-theme'
+)
+optdepends=(
+    'vulkan-intel: Intel ANV Vulkan compute acceleration for Sulimo'
+    'vulkan-icd-loader: Vulkan GPU compute backend support'
+)
+makedepends=(
+    'meson>=0.62'
+    'ninja'
+    'vala>=0.56'
+    'pkgconf'
+    'gcc'
+    'vulkan-headers'
+)
+source=(
+    "$pkgname-$pkgver.tar.gz::https://github.com/Antux912012/Valinor/archive/refs/tags/v$pkgver.tar.gz"
+    "sulimo-$_sulimo_ver.tar.gz::https://github.com/Antux912012/Sulimo/archive/refs/tags/v$_sulimo_ver.tar.gz"
+)
+sha256sums=(
+    'SKIP'
+    'SKIP'
+)
+
+prepare() {
+    cd "$srcdir/Valinor-$pkgver"
+    rm -rf subprojects/sulimo
+    ln -s "$srcdir/Sulimo-$_sulimo_ver" subprojects/sulimo
+}
+
+build() {
+    cd "$srcdir/Valinor-$pkgver"
+    arch-meson build -Denable_vulkan=true
+    meson compile -C build
+}
+
+package() {
+    cd "$srcdir/Valinor-$pkgver"
+    DESTDIR="$pkgdir" meson install -C build
+}

@@ -1,8 +1,10 @@
 build*/
 subprojects/sulimo/
 *.deb
+*.rpm
 *.snap
 *.flatpak
+*.tar.gz
 .flatpak-builder/
 *.o
 *.a

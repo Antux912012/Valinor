@@ -1,0 +1,26 @@
+pkgbase = valinor
+	pkgdesc = Pure Vala/GTK4 multi-engine LLM app powered by Sulimo
+	pkgver = 0.0.4
+	pkgrel = 1
+	url = https://github.com/Antux912012/Valinor
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = meson>=0.62
+	makedepends = ninja
+	makedepends = vala>=0.56
+	makedepends = pkgconf
+	makedepends = gcc
+	makedepends = vulkan-headers
+	depends = gtk4>=4.18
+	depends = libadwaita>=1.8
+	depends = glib2>=2.80
+	depends = glibc
+	depends = hicolor-icon-theme
+	optdepends = vulkan-intel: Intel ANV Vulkan compute acceleration for Sulimo
+	optdepends = vulkan-icd-loader: Vulkan GPU compute backend support
+	source = valinor-0.0.4.tar.gz::https://github.com/Antux912012/Valinor/archive/refs/tags/v0.0.4.tar.gz
+	source = sulimo-0.4.0.tar.gz::https://github.com/Antux912012/Sulimo/archive/refs/tags/v0.4.0.tar.gz
+	sha256sums = SKIP
+	sha256sums = SKIP
+
+pkgname = valinor
