@@ -32,9 +32,9 @@ sudo snap install valinor
 ```
 
 ### Debian / Ubuntu (`.deb`)
-Download `valinor_0.0.1_amd64.deb` from [GitHub Releases](https://github.com/Antux912012/Valinor/releases) and install:
+Download `valinor_0.0.2_amd64.deb` from [GitHub Releases](https://github.com/Antux912012/Valinor/releases) and install:
 ```bash
-sudo apt install ./valinor_0.0.1_amd64.deb
+sudo apt install ./valinor_0.0.2_amd64.deb
 ```
 
 ### Flatpak (Flatpark)

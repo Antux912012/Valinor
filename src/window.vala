@@ -1196,7 +1196,7 @@ namespace Valinor {
             var about = new Adw.AboutDialog ();
             about.application_name = "Valinor";
             about.application_icon = "io.github.antux912012.Valinor";
-            about.version = "0.0.1";
+            about.version = "0.0.2";
             about.developer_name = "Arda-Tech";
             about.license_type = Gtk.License.GPL_3_0;
             about.comments = "Local AI powered by Sulimo";
