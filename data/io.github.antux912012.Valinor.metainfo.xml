@@ -23,6 +23,20 @@
     <color type="primary" scheme_preference="dark">#2e3440</color>
   </branding>
   <content_rating type="oars-1.1" />
+  <screenshots>
+    <screenshot type="default">
+      <caption>Valinor welcome view with Alpaca-style sidebar, Pantheon headerbar, and live Sulimo hardware HUD</caption>
+      <image>https://raw.githubusercontent.com/Antux912012/Valinor/main/docs/screenshots/valinor-welcome.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Conversational chat with Elrond-mini-test-llm, collapsible reasoning blocks, and live tok/s telemetry</caption>
+      <image>https://raw.githubusercontent.com/Antux912012/Valinor/main/docs/screenshots/valinor-chat-elrond.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Model Manager dialog with Sulimo Anti-4K status badges and one-click GGUF optimization</caption>
+      <image>https://raw.githubusercontent.com/Antux912012/Valinor/main/docs/screenshots/valinor-model-manager.png</image>
+    </screenshot>
+  </screenshots>
   <launchable type="desktop-id">io.github.antux912012.Valinor.desktop</launchable>
   <url type="homepage">https://github.com/Antux912012/Valinor</url>
   <url type="bugtracker">https://github.com/Antux912012/Valinor/issues</url>

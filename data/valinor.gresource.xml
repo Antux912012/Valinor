@@ -2,5 +2,7 @@
 <gresources>
   <gresource prefix="/io/github/antux912012/Valinor">
     <file>style-nord.css</file>
+    <file>icons/hicolor/scalable/apps/io.github.antux912012.Valinor.svg</file>
+    <file>icons/hicolor/512x512/apps/io.github.antux912012.Valinor.png</file>
   </gresource>
 </gresources>

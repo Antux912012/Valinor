@@ -6,6 +6,14 @@ By default, Valinor ships and orchestrates **[Sulimo](https://github.com/Antux91
 
 ---
 
+## Screenshots
+
+| Welcome & Live Hardware HUD | Chat (`Elrond-mini-test-llm`) | Model Manager |
+| :---: | :---: | :---: |
+| ![Valinor Welcome](docs/screenshots/valinor-welcome.png) | ![Valinor Chat](docs/screenshots/valinor-chat-elrond.png) | ![Valinor Model Manager](docs/screenshots/valinor-model-manager.png) |
+
+---
+
 ## Highlights
 
 - **Instant Cold-Start & Low Memory**: Window renders immediately (`< 150 ms`) with lazy background `GLib.Task` hardware probing and model scanning; `< 35 MB` idle RSS.

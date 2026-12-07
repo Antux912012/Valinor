@@ -44,6 +44,9 @@ namespace Valinor {
             if (display == null) {
                 return;
             }
+            Gtk.IconTheme.get_for_display (display).add_resource_path (
+                "/io/github/antux912012/Valinor/icons/hicolor"
+            );
             var theme = Gtk.IconTheme.get_for_display (display);
             if (theme.has_icon ("io.github.antux912012.Valinor")) {
                 return;
@@ -71,6 +74,9 @@ namespace Valinor {
             if (display == null) {
                 return;
             }
+            Gtk.IconTheme.get_for_display (display).add_resource_path (
+                "/io/github/antux912012/Valinor/icons/hicolor"
+            );
 
             var provider = new Gtk.CssProvider ();
             try {
