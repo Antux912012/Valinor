@@ -81,3 +81,9 @@ To build a `.deb` package:
 ## License
 
 GPL-3.0-or-later — see [LICENSE](LICENSE).
+
+---
+
+<p align="center">
+  <a href="https://lounge.ai/@antux912012"><img src="https://lounge.ai/api/badge/antux912012" alt="Antonio De Gaetano on AI Lounge" height="28"></a>
+</p>
